@@ -1,0 +1,24 @@
+{
+  "name": "eshop-catalog",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "database.hostname": "sqlserver",
+    "database.port": "1433",
+    "database.user": "sa",
+    "database.password": "${file:/secrets/mssql.properties:password}",
+    "database.names": "Microsoft.eShopOnWeb.CatalogDb",
+    "database.encrypt": "false",
+    "topic.prefix": "legacy",
+    "table.include.list": "dbo.Catalog,dbo.CatalogBrands,dbo.CatalogTypes",
+    "decimal.handling.mode": "string",
+    "snapshot.mode": "initial",
+    "schema.history.internal.kafka.bootstrap.servers": "redpanda:9092",
+    "schema.history.internal.kafka.topic": "schema-history.eshop",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "errors.retry.timeout": "-1",
+    "heartbeat.interval.ms": "10000"
+  }
+}
