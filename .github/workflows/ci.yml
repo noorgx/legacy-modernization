@@ -1,0 +1,42 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: catalog-rs } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: clippy, rustfmt }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: catalog-rs }
+      - run: sudo apt-get update && sudo apt-get install -y cmake
+      - run: cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked
+
+  gateway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with: { dotnet-version: "8.0.x" }
+      - run: dotnet build gateway/Gateway.csproj -c Release
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: infra/azure } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check && terraform init -backend=false && terraform validate
+
+  stack:
+    needs: [catalog, gateway]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: cp .env.example .env && docker compose up -d --build --wait sqlserver postgres && docker compose up -d --build
+      - run: bash scripts/setup.sh && sleep 30 && python3 scripts/parity.py
