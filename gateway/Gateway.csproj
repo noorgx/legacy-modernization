@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
+    <PackageReference Include="OpenFeature" Version="2.14.2" />
+    <PackageReference Include="OpenFeature.Providers.Flagd" Version="0.8.2" />
+    <PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
+  </ItemGroup>
+  <!-- Humanizer 3 (from the flagd provider via JsonPointer.Net) ships an analyzer built for a newer compiler than .NET 8's. -->
+  <Target Name="DropHumanizerAnalyzer" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == 'Humanizer.Analyzers'" />
+    </ItemGroup>
+  </Target>
+</Project>

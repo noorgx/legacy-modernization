@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "flags": {
+    "catalog-read": {
+      "state": "ENABLED",
+      "variants": {
+        "monolith": "monolith",
+        "catalog": "catalog"
+      },
+      "defaultVariant": "monolith",
+      "targeting": {
+        "fractional": [
+          [
+            "catalog",
+            100
+          ],
+          [
+            "monolith",
+            0
+          ]
+        ]
+      }
+    },
+    "catalog-shadow": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off"
+    }
+  }
+}
