@@ -1,0 +1,5 @@
+01-store-through-gateway.png: "eShopOnWeb store served through the YARP gateway; catalog reads can come from the monolith or the Rust service"
+02-cutover.png: "Catalog reads during the cutover: shadow, 10%, 50%, 100%, rollback to 0% and back to 100%; 54,001 reads, 0 failed"
+03-cutover-k6.png: "Flag steps and the k6 summary for that run: 0 of 54,001 reads failed, catalog p95 4.12 ms vs monolith 7.06 ms, CDC freshness median 1.02 s"
+04-parity-and-cdc.png: "On a fresh stack: 100 of 100 responses identical field by field, and SQL Server price changes visible in the Rust service after 1.0 s median (10 changes)"
+05-gateway-routing.png: "Flag targeting at 100% catalog: 300 reads through the gateway, all served by the Rust service, counted in the gateway's metrics"
