@@ -1,0 +1,12 @@
+.env
+cdc/secrets/
+.cache/
+results/*.csv.gz
+.build-mono.log
+.playwright-mcp/
+bin/
+obj/
+target/
+**/.terraform/
+*.tfstate*
+__pycache__/
